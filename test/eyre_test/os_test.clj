@@ -417,6 +417,15 @@
              :release "10.0.20348"},
             :family :windows,
             :kernel {:name "Windows", :release "10.0.20348.587"},
+            :machine "x86_64"}
+           :windows-cmd
+           {:distro
+            {:build "20348",
+             :caption "Microsoft Windows Server 2022 Standard Evaluation",
+             :id :windows,
+             :release "10.0.20348"},
+            :family :windows,
+            :kernel {:name "Windows", :release "10.0.20348.587"},
             :machine "x86_64"}}
           ))))
 

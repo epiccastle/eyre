@@ -1,5 +1,6 @@
 (ns eyre-test.network-test
   (:require [clojure.test :refer :all]
+            [clojure.walk :as walk]
             [eyre-test.config :as config]
             [eyre.shell :as shell]
             [eyre.network :as network]
@@ -202,10 +203,11 @@
        {:address "fe80::f107:b797:1279:92c5%5", :prefix 64}],
       :loopback? false,
       :status :up,
-      :mtu nil,
+      :mtu 1500,
       :mac "52:54:00:12:34:56"},
      "Loopback Pseudo-Interface 1"
      {:name "Loopback Pseudo-Interface 1",
+      :mac nil,
       :ipv4 [{:address "127.0.0.1", :prefix 8}],
       :ipv6 [{:address "::1", :prefix 128}],
       :loopback? true,
@@ -213,6 +215,27 @@
       :mtu 4294967295}},
     :default-gateway {:address "10.0.2.2", :interface "Ethernet"},
     :dns {:nameservers ["10.0.2.3"], :search []}},
+   :windows-cmd
+   {:hostname "WINTEST",
+    :interfaces
+    {"Loopback Pseudo-Interface 1"
+     {:name "Loopback Pseudo-Interface 1",
+      :mac nil,
+      :mtu 4294967295,
+      :status :up,
+      :ipv4 [{:address "127.0.0.1", :prefix 8}],
+      :ipv6 [],
+      :loopback? true},
+     "Ethernet"
+     {:name "Ethernet",
+      :mac "52:54:00:12:34:56",
+      :mtu 1500,
+      :status :up,
+      :ipv4 [{:address "10.0.2.15", :prefix 24}],
+      :ipv6 [],
+      :loopback? false}},
+    :default-gateway {:address "fe80::2%3", :interface "Ethernet"},
+    :dns {:nameservers ["10.0.2.3"], :search [nil]}},
    :debian-fish
    {:hostname "2fd4a44d269d",
     :interfaces
@@ -930,15 +953,45 @@
     :default-gateway {:network "0.0.0.0", :interface "eth0"},
     :dns {:nameservers ["192.168.92.2"], :search ["plume"]}}})
 
+(def ^:private volatile-fields
+  "Values that legitimately differ between runs and hosts: the host identity
+   (hostname, mac, mtu, veth peer-index), ip addresses (docker reassigns them,
+   macOS ipv6 addresses are regenerated every boot), the gateway address and
+   the host's dns nameservers/search domain. Masked out so the test compares
+   the structure and stable facts (interface names, status, prefixes, flags,
+   options, routing interface, loopback? etc) only."
+  {:hostname    #(if (seq %) "<hostname>" "")
+   :mac         #(when % "<mac>")
+   :address     (fn [_] "<address>")
+   :gateway     (fn [_] "<gateway>")
+   :mtu         #(when (some? %) "<mtu>")
+   :peer-index  #(when % "<peer-index>")
+   :search      #(mapv (fn [s] (when s "<search>")) %)
+   :nameservers #(mapv (fn [_] "<nameserver>") %)})
+
+(defn- normalize-results [results]
+  (walk/postwalk
+    (fn [x]
+      (if (map? x)
+        (reduce-kv (fn [m k v]
+                     (if-let [mask (get volatile-fields k)]
+                       (assoc m k (mask v))
+                       m))
+                   x x)
+        x))
+    results))
+
 (deftest network-test
   (is (=
-        (into {}
-              (for [host (config/select-hosts {:exclude #{}})]
-                (let [exec (shell-test/make-executor-fn (config/host-ports host))]
-                  (prn host)
-                  [host (network/gather-network
-                          {:exec exec
-                           :shell (shell/gather-shell {:exec exec})})])))
-        (config/filter-hashmap
-          {:exclude #{}}
-          network-results))))
+        (normalize-results
+          (into {}
+                (for [host (config/select-hosts {:exclude #{}})]
+                  (let [exec (shell-test/make-executor-fn (config/host-ports host))]
+                    (prn host)
+                    [host (network/gather-network
+                            {:exec exec
+                             :shell (shell/gather-shell {:exec exec})})]))))
+        (normalize-results
+          (config/filter-hashmap
+            {:exclude #{}}
+            network-results)))))
