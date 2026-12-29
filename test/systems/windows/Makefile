@@ -14,7 +14,7 @@ run:
 	-daemonize -vnc :1
 
 kill:
-	-kill $$(ps auxwww|grep qemu|grep tcp::22001-|awk '{print $$2}')
+	-pkill -f '[q]emu.*tcp::22001-'
 
 iso/SERVER_EVAL_x64FRE_en-us.iso:
 	mkdir -p iso

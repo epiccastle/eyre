@@ -14,7 +14,7 @@ run:
 	-daemonize -vnc :3
 
 kill:
-	-kill $$(ps auxwww|grep qemu|grep tcp::22003-|awk '{print $$2}')
+	-pkill -f '[q]emu.*tcp::22003-'
 
 iso/NetBSD-10.1-amd64.iso:
 	mkdir -p iso

@@ -15,7 +15,7 @@ run:
 	-daemonize -vnc :2
 
 kill:
-	-kill $$(ps auxwww|grep qemu|grep tcp::22002-|awk '{print $$2}')
+	-pkill -f '[q]emu.*tcp::22002-'
 
 $(ISO_FILE):
 	mkdir -p iso

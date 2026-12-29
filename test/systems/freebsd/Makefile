@@ -14,7 +14,7 @@ run:
 	-daemonize -vnc :4
 
 kill:
-	-kill $$(ps auxwww|grep qemu|grep tcp::22004-|awk '{print $$2}')
+	-pkill -f '[q]emu.*tcp::22004-'
 
 iso/FreeBSD-15.1-RELEASE-amd64-disc1.iso:
 	mkdir -p iso
