@@ -5,7 +5,10 @@
  :aliases
  {
   :dev
-  {:extra-deps {}}
+  {:extra-paths ["test"]
+   :extra-deps {babashka/process {:mvn/version "0.6.25"}
+                io.epiccastle/clojuressh {:mvn/version "1.0.0"}
+                medley/medley {:mvn/version "1.4.0"}}}
 
   :run
   {:main-opts ["-m" "eyre"]}
