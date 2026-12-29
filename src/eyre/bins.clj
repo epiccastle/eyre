@@ -96,8 +96,9 @@
   only echoes when a path is actually produced, so missing binaries are
   simply omitted."
   [bins]
-  (str "@echo off\n"
-       "for %b in (" (str/join " " bins) ") do @(for /f \"delims=\" %p in ('where %b 2^>nul') do @echo %b: %p)\n"))
+  (str "@echo off& "
+       "for %b in (" (str/join " " bins) ") do @(for /f \"delims=\" %p in ('where %b 2^>nul') do @echo %b: %p)"
+       "& cd ."))
 
 (defn- make-which
   "Builds the shell-specific script that prints `<bin>: <path>` for

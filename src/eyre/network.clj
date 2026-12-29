@@ -273,15 +273,15 @@
         cfg-by-name (->> configs
                          (map (juxt :name identity))
                          (into {}))
-        interfaces (for [{:keys [iname _index mtu status]} intfs]
-                     (let [c (get cfg-by-name iname)]
-                       {:name iname
+        interfaces (for [{:keys [name mtu status]} intfs]
+                     (let [c (get cfg-by-name name)]
+                       {:name name
                         :mac nil
                         :mtu mtu
                         :status status
                         :ipv4 (:ipv4 c [])
                         :ipv6 []
-                        :loopback? (str/includes? (str/lower-case iname) "loopback")}))
+                        :loopback? (str/includes? (str/lower-case name) "loopback")}))
         parsed (parse-ipconfig ipconfig)
         ;; ipconfig parsed mac addresses keyed by interface name
         ipconfig-macs (->> (:interfaces parsed)

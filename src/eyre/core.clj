@@ -60,7 +60,7 @@
                       (users/gather-script shell-type)
                       (filesystem/gather-script shell-type)]
         script (if (= :cmd-exe shell-type)
-                 (str/join "&\n" script-parts)
+                 (str/join "&" (map str/trim-newline script-parts))
                  (str/join "\n" script-parts))
         {:keys [exit out err]} (exec script)]
     (assert (zero? exit) (str "combined gather script exited non zero: " exit " " err))
