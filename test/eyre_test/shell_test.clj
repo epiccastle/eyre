@@ -78,19 +78,19 @@
           :canonical-path "/usr/bin/zsh"}
          :archlinux
          {:type :bash,
-          :version "5.3.15(1)-release",
+          :version "5.3.20(1)-release",
           :login-shell "/usr/bin/bash",
           :shell "/usr/bin/bash",
           :canonical-path "/usr/bin/bash"}
          :archlinux-dash
          {:type :dash,
-          :version "0.5.13.4-1",
+          :version "0.5.13.5-1",
           :login-shell "/usr/sbin/dash",
           :shell "/usr/bin/dash",
           :canonical-path "/usr/bin/dash"}
          :archlinux-fish
          {:type :fish,
-          :version "4.7.1",
+          :version "4.10.0",
           :login-shell "/usr/sbin/fish",
           :shell "/usr/bin/fish",
           :canonical-path "/usr/bin/fish"}
@@ -102,13 +102,13 @@
           :canonical-path "/usr/bin/ksh"}
          :archlinux-nu
          {:type :nu,
-          :version "0.113.1",
+          :version "0.118.0",
           :login-shell "/usr/sbin/nu",
           :shell "/usr/bin/nu",
           :canonical-path "/usr/bin/nu"}
          :archlinux-zsh
          {:type :zsh,
-          :version "5.9.1",
+          :version "5.9.3",
           :login-shell "/usr/sbin/zsh",
           :shell "/usr/bin/zsh",
           :canonical-path "/usr/bin/zsh"}
@@ -150,13 +150,13 @@
           :canonical-path "/usr/bin/bash"}
          :fedora-dash
          {:type :dash,
-          :version "0.5.13.1-3.fc44",
+          :version "0.5.13.6-1.fc44",
           :login-shell "/usr/sbin/dash",
           :shell "/usr/bin/dash",
           :canonical-path "/usr/bin/dash"}
          :fedora-fish
          {:type :fish,
-          :version "4.6.0",
+          :version "4.9.3",
           :login-shell "/usr/sbin/fish",
           :shell "/usr/bin/fish",
           :canonical-path "/usr/bin/fish"}
