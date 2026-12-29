@@ -246,6 +246,14 @@ Filesystem     1024-blocks  Used Available Capacity Mounted on
                         entry)))
                   filesystems))))
 
+(defn normalise-filesystem-order
+  "Sort the :filesystems vector by mount-point, device and type so that
+  comparisons are insensitive to the order the OS lists mounts in."
+  [result]
+  (update result :filesystems
+          (fn [filesystems]
+            (vec (sort-by (juxt :mount-point :device :type) filesystems)))))
+
 (def filesystem-result
   {:alpine
    {:filesystems
@@ -4906,10 +4914,14 @@ Filesystem     1024-blocks  Used Available Capacity Mounted on
                               {:exec exec
                                :shell (shell/gather-shell {:exec exec})})
                             (process-filesystem-types)
-                            (process-docker-options))])))
-        (config/filter-hashmap
-          {:exclude #{}}
-          filesystem-result))))
+                            (process-docker-options)
+                            (normalise-filesystem-order))])))
+        (->> (config/filter-hashmap
+               {:exclude #{}}
+               filesystem-result)
+             (map (fn [[host res]]
+                    [host (normalise-filesystem-order res)]))
+             (into {})))))
 
 (defmacro filesystem-same-os-test [test-name pattern]
   `(deftest ~test-name
@@ -4923,6 +4935,7 @@ Filesystem     1024-blocks  Used Available Capacity Mounted on
                                                {:exec exec#
                                                 :shell (shell/gather-shell {:exec exec#})})
                                              (process-filesystem-types)
+                                             (normalise-filesystem-order)
                                              (dissoc :features) ;; why :fedora-nu has :features {:security {:sip {:enabled false}}} but the other fedoras dont
                                              ,)])))
                distinct-results# (set (vals results#))]
