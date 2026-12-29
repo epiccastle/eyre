@@ -4875,6 +4875,25 @@ Filesystem     1024-blocks  Used Available Capacity Mounted on
       :used java.lang.Long,
       :available java.lang.Long,
       :capacity java.lang.Double}],
+    :features {:security {}}}
+   :windows-cmd
+   {:filesystems
+    [{:device "A:",
+      :mount-point "A:\\",
+      :type nil,
+      :options nil,
+      :size nil,
+      :used nil,
+      :available nil,
+      :capacity java.lang.Double}
+     {:device "C:",
+      :mount-point "C:\\",
+      :type "NTFS",
+      :options nil,
+      :size java.lang.Long,
+      :used java.lang.Long,
+      :available java.lang.Long,
+      :capacity java.lang.Double}],
     :features {:security {}}}})
 
 (deftest filesystem-selection
