@@ -390,6 +390,15 @@ Manufacturer=QEMU
      :flags #{"sse3" "sse" "sse2" "avx" "avx2"},
      :model host-cpu-model},
     :disks [{:name "QEMU HARDDISK", :size 20971520000, :type :ssd}],
+    :memory {:swap 402653184, :total 2146947072},
+    :virtualization {:is-virtual? true, :type :qemu}},
+   :windows-cmd
+   {:cpu
+    {:architecture "x86_64",
+     :cores 2,
+     :flags #{"sse" "sse2"},
+     :model host-cpu-model},
+    :disks [{:name "QEMU HARDDISK ATA Device", :size 20966238720, :type :hdd}],
     :memory {:swap 1207959552, :total 2146947072},
     :virtualization {:is-virtual? true, :type :qemu}}})
 
