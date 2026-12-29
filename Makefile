@@ -1,6 +1,7 @@
 .PHONY: help test test-bb test-clojure jar install deploy clean repl run codox codox-upload start-all-docker stop-all-docker cleanup-all-docker
 
 VERSION = $(shell clojure -T:build version)
+NREPL_PORT = 50777
 
 help:
 	@echo "Available targets:"
@@ -45,6 +46,9 @@ version:
 
 repl:
 	rlwrap clojure
+
+repl-sandbox:
+	clojure -M:dev:cider --bind 0.0.0.0 --port $(NREPL_PORT)
 
 codox:
 	clojure -X:codox :version '"${VERSION}"'
