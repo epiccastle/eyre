@@ -11,7 +11,7 @@ run:
 	-smp 2 -cpu host \
 	-netdev user,id=user.0,hostfwd=tcp::22006-:22 \
 	-device rtl8139,netdev=user.0 \
-	-daemonize -vnc :5
+	-daemonize -vnc :6
 
 kill:
 	-pkill -f '[q]emu.*tcp::22006-'
