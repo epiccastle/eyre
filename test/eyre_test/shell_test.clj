@@ -8,7 +8,7 @@
 
 (defn make-executor-fn [conf]
   (fn [command]
-    (let [session (ssh/ssh "localhost" (merge
+    (let [session (ssh/ssh config/hostname (merge
                                          {:username (:username conf "root")
                                           :password "root-access-please"
                                           :strict-host-key-checking false}

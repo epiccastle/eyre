@@ -2,6 +2,9 @@
   (:require [babashka.fs :as fs])
   (:import [java.nio.file Paths FileSystems]))
 
+(def hostname
+  "host.docker.internal")
+
 (def host-ports
   {
    ;; qemu hosts

@@ -3,7 +3,8 @@
   (:require [babashka.process :as process]
             [clojuressh.core :as ssh]
             [clojuressh.session :as session]
-            [clojuressh.scp :as scp]))
+            [clojuressh.scp :as scp]
+            [eyre-test.config :as config]))
 
 (def ssh-opts {:username "root"
                :strict-host-key-checking false})
@@ -13,7 +14,7 @@
                        :port (:ssh-port opts)
                        :password (:root-password opts))
         #_ (prn options)
-        session (ssh/ssh "localhost" options)]
+        session (ssh/ssh config/hostname options)]
     (try
       (f session)
       (finally (session/disconnect session)))))

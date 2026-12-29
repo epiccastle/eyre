@@ -11,7 +11,7 @@
 (defn test-ports
   []
   (->> config/host-ports
-       (medley/map-vals #(utils/port-open? "localhost" % 1000))))
+       (medley/map-vals #(utils/port-open? config/hostname % 1000))))
 
 #_ (test-ports)
 
@@ -27,10 +27,10 @@
 (defn shell-all [script]
   (->>
     (for [[host conf] config/host-ports]
-      (when (utils/port-open? "localhost" (:port conf) 1000)
+      (when (utils/port-open? config/hostname (:port conf) 1000)
         (prn host)
         [host (try
-                (let [session (ssh/ssh "localhost" (merge
+                (let [session (ssh/ssh config/hostname (merge
                                                      {:username "root"
                                                       :password "root-access-please"
                                                       :strict-host-key-checking false}
@@ -51,10 +51,10 @@
       [host
        (func {:exec
               (fn [command]
-                (when (utils/port-open? "localhost" (:port conf) 1000)
+                (when (utils/port-open? config/hostname (:port conf) 1000)
                   (prn host)
                   (try
-                    (let [session (ssh/ssh "localhost" (merge
+                    (let [session (ssh/ssh config/hostname (merge
                                                          {:username (:username conf "root")
                                                           :password "root-access-please"
                                                           :strict-host-key-checking false}

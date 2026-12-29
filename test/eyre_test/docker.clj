@@ -2,6 +2,7 @@
   (:refer-clojure :exclude [run!])
   (:require [babashka.process :as process]
             [clojure.string :as string]
+            [eyre-test.config :as config]
             [eyre-test.utils :as utils]))
 
 (defn run [command error-message]
@@ -41,7 +42,7 @@
                            (tag-name opts))
                    (run "docker run failed")
                    string/trim)]
-    (utils/wait-for-port! "localhost" ssh-port)
+    (utils/wait-for-port! config/hostname ssh-port)
     result))
 
 (defn stop [opts]
