@@ -7,6 +7,8 @@
    ;; qemu hosts
    :windows {:port     22001
              :username "Administrator"}
+   :windows-cmd {:port     22006
+                 :username "Administrator"}
 
    ;; openbsd doesnt boot, WARNING: / was not properly unmounted
    #_#_:openbsd 22002
@@ -51,7 +53,7 @@
    :fedora-ksh {:port     22023
                 :username "ksh"}
    :fedora-nu {:port     22023
-                :username "nu"}
+               :username "nu"}
    :archlinux   {:port 22024}
    :archlinux-fish {:port     22024
                     :username "fish"}
@@ -62,7 +64,7 @@
    :archlinux-ksh {:port     22024
                    :username "ksh"}
    :archlinux-nu {:port     22024
-                   :username "nu"}
+                  :username "nu"}
    :amazonlinux {:port 22025}
    :amazonlinux-zsh  {:port     22025
                       :username "zsh"}
@@ -75,7 +77,7 @@
                     :username "ksh"}
    :oraclelinux {:port 22027}
    :oraclelinux-zsh  {:port     22027
-                     :username "zsh"}
+                      :username "zsh"}
    :oraclelinux-ksh {:port     22027
                      :username "ksh"}
    })
@@ -89,7 +91,7 @@
 (def extra-exclude #{
                      ;; by default no macos, user is unlikely to
                      ;; have set it up
-                     :macos
+                     ;;:macos
 
                      ;; ;; exclude all the docker hosts
                      ;; :alpine-* :ubuntu* :debian*

@@ -22,7 +22,8 @@ test/
 │   ├── macos/
 │   ├── netbsd/
 │   ├── openbsd/
-│   └── windows/
+│   ├── windows/
+│   └── windows-cmd/
 └── eyre_test/
     ├── config.clj   # Maps host names to local SSH ports
     ├── shell_test.clj
