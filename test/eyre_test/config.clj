@@ -147,7 +147,6 @@
 #_ (select-hosts {})
 
 (defn filter-hashmap [selector hm]
-  (select-hosts selector)
   (select-keys hm (select-hosts selector)))
 
 #_ (filter-hashmap {:exclude #{:windows}}
