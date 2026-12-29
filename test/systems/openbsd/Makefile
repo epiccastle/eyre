@@ -21,11 +21,13 @@ $(ISO_FILE):
 	mkdir -p iso
 	curl -fL --retry 3 --retry-delay 5 -o "$(ISO_FILE)" "$(ISO_URL)"
 
-build: $(ISO_FILE)
+output-openbsd/openbsd.qcow2: $(ISO_FILE)
 	packer init openbsd.pkr.hcl
 	packer build openbsd.pkr.hcl
 	#debug version
 	#PACKER_LOG=1 packer build openbsd.pkr.hcl 2>&1 | tee packer-build.log
+
+build: output-openbsd/openbsd.qcow2
 
 clean:
 	-rm -f packer-build.log
