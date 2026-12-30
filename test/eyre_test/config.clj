@@ -3,7 +3,8 @@
   (:import [java.nio.file Paths FileSystems]))
 
 (def hostname
-  "host.docker.internal")
+  (or (System/getenv "TEST_SYSTEMS_HOSTNAME")
+      "localhost"))
 
 (def host-ports
   {

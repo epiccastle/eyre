@@ -48,6 +48,7 @@ repl:
 	rlwrap clojure
 
 repl-sandbox:
+	TEST_SYSTEMS_HOSTNAME="host.docker.internal" \
 	clojure -M:dev:cider --bind 0.0.0.0 --port $(NREPL_PORT)
 
 codox:
